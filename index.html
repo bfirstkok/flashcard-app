@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🃏 Flashcards</h1>
+      <div class="deck-select">
+        <select id="deckSelect"></select>
+        <button id="newDeckBtn">+ Deck</button>
+      </div>
+    </header>
+
+    <!-- Study mode -->
+    <div id="studyView">
+      <div class="progress-row">
+        <span id="cardProgress">1 / 1</span>
+        <span id="deckScore">✅ 0  ❌ 0</span>
+      </div>
+      <div class="card-container" id="cardContainer" title="Click to flip">
+        <div class="card" id="flashcard">
+          <div class="card-face front" id="frontFace"></div>
+          <div class="card-face back"  id="backFace"></div>
+        </div>
+      </div>
+      <p class="flip-hint">Click card to flip</p>
+      <div class="study-controls">
+        <button id="wrongBtn" class="btn-wrong">✘ Wrong</button>
+        <button id="flipBtn">↩ Flip</button>
+        <button id="correctBtn" class="btn-correct">✔ Correct</button>
+      </div>
+      <div class="nav-row">
+        <button id="prevBtn">← Prev</button>
+        <button id="shuffleBtn">🔀 Shuffle</button>
+        <button id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <!-- Edit mode -->
+    <div id="editView" class="hidden">
+      <h2>Edit Deck: <span id="editDeckName"></span></h2>
+      <div id="cardList" class="card-list"></div>
+      <div class="add-card-form">
+        <input type="text" id="newFront" placeholder="Front (question)" />
+        <input type="text" id="newBack"  placeholder="Back (answer)" />
+        <button id="addCardBtn">Add Card</button>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button id="studyNavBtn" class="active">Study</button>
+      <button id="editNavBtn">Edit</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
